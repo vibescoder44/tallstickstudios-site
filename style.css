@@ -1,0 +1,74 @@
+/*
+VOICE: an indie studio's night-out poster: warm, confident, a little playful, never loud.
+IDEA: a neon sign over a sunset boardwalk; each page is a lit storefront on the same street.
+PICTURE: the Tall Stick redwood-and-sun mark large in the hero, the Cash Coast icon as the game's poster.
+COLOUR and TYPE: one night palette in both themes: deep plum ground, sunset gradient for the name, teal and coin gold as accents. Rubik throughout, heavy italic for display.
+LAYOUT: full-width bands, content to 1120px, hero stacked centered, cards in a wrapping grid, long-form pages in one calm 70ch column.
+*/
+:root{color-scheme:dark;--bg:#14062e;--bg2:#1f0a45;--card:#2a0f57;--ink:#fbeeff;--soft:#cdb3ea;--teal:#2de2e6;--pink:#ff3e8a;--gold:#ffd23f;--line:rgba(205,179,234,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Rubik","Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:3px}a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(36px,6vw,80px) max(5vw,18px)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px max(5vw,18px);background:rgba(20,6,46,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:900;font-style:italic;font-size:20px;text-transform:uppercase;letter-spacing:.01em}
+.brand svg{width:30px;height:30px;flex:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--soft);text-decoration:none;font-weight:600}
+.top nav a:hover,.top nav a[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.08)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;text-align:center;background:radial-gradient(70% 70% at 50% 75%,#ff4f8b33,transparent 70%),linear-gradient(180deg,#14062e 0%,#2a0c5c 55%,#5a1884 100%)}
+.hero .mark{width:min(300px,62vw);height:auto;margin:0 auto 8px;display:block;filter:drop-shadow(0 0 30px rgba(255,62,138,.45))}
+.wordmark{margin:0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(56px,13vw,132px);line-height:.95;letter-spacing:.005em;background:linear-gradient(180deg,#fff27a 0%,#ffb13d 40%,#ff4f8b 78%,#c42dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #050114)}
+.hero p{max-width:34em;margin:18px auto 0;font-size:clamp(17px,2.2vw,20px);color:var(--soft)}
+.hero .ground{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--teal),var(--pink),var(--gold))}
+
+/* Sections */
+h2{font-weight:900;font-style:italic;font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 20px;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:28px 0 8px}
+.muted{color:var(--soft)}
+.games{background:var(--bg2)}
+.game{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.game .icon{width:100%;max-width:260px;aspect-ratio:1;border-radius:22%;display:block;box-shadow:0 20px 50px -18px #000}
+.game h3{margin-top:0;font-size:clamp(28px,3.4vw,38px);font-style:italic;font-weight:900}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;background:linear-gradient(90deg,#ff2e88,#ff7a3d 55%,#ffc23d);color:#fff}
+.pill.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:14px 0 0;list-style:none;color:var(--soft);font-size:15px}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.about div{padding:22px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.about h3{margin-top:0}
+
+/* Long-form pages */
+.doc{max-width:72ch;margin:0 auto}
+.doc h1{font-weight:900;font-style:italic;font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 8px}
+.doc h2{font-size:clamp(24px,3vw,30px);margin:40px 0 10px}
+.doc li{margin:6px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.doc th{color:var(--soft);font-weight:600}
+details{border:1px solid var(--line);border-radius:16px;background:var(--bg2);margin:10px 0}
+summary{cursor:pointer;min-height:44px;padding:12px 18px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--teal);font-weight:900}
+details[open] summary::after{content:"–"}
+details>div{padding:0 18px 14px}
+.contact{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-top:28px}
+.contact strong{font-size:20px;word-break:break-all}
+
+/* Footer */
+footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+
+@media(max-width:700px){.game{grid-template-columns:minmax(0,1fr);text-align:center}.game .icon{margin:0 auto;max-width:200px}.row,.facts{justify-content:center}}
+@media(max-width:600px){.doc table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--soft)}}
+@media(prefers-reduced-motion:no-preference){.hero .mark{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}}}
