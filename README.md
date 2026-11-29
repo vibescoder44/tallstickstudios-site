@@ -1,2 +1,2 @@
 # tallstickstudios-site
-Website for Tall Stick Studios and Cash Coast
+Website for Tall Stick Studios and Getaway Blocks
