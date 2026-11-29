@@ -72,3 +72,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 @media(max-width:700px){.game{grid-template-columns:minmax(0,1fr);text-align:center}.game .icon{margin:0 auto;max-width:200px}.row,.facts{justify-content:center}}
 @media(max-width:600px){.doc table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--soft)}}
 @media(prefers-reduced-motion:no-preference){.hero .mark{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}}}
+
+/* Launch signup */
+.signup{text-align:center;background:linear-gradient(180deg,var(--bg) 0%,#2a0c5c 100%)}
+.signup-box{max-width:620px}
+.signup h2{font-weight:900;font-style:italic;font-size:clamp(30px,4.4vw,44px);margin:0 0 8px}
+#signupForm{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+#signupForm input{flex:1 1 260px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
+#signupForm input:focus{outline:none;border-color:var(--teal)}
+#signupForm button{border:0;cursor:pointer;font:inherit;font-weight:800;min-height:48px}
+#signupForm button:disabled{opacity:.6;cursor:default}
+.signup-msg{min-height:1.6em;margin:14px 0 0;font-weight:600}
+.signup-msg.ok{color:var(--teal)}.signup-msg.err{color:var(--gold)}
+.small{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

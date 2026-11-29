@@ -163,6 +163,19 @@
       </div>
     </div>
   </section>
+  <section class="band signup" id="launch">
+    <div class="wrap signup-box">
+      <h2>Get notified at launch</h2>
+      <p class="muted">Cash Coast is coming soon to the iPhone App Store. Leave your email and we'll send one note when it's out. No spam, and we never share your address.</p>
+      <form id="signupForm" novalidate>
+        <label for="signupEmail" class="sr">Email address</label>
+        <input id="signupEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="pill" type="submit">Notify me</button>
+      </form>
+      <p id="signupMsg" class="signup-msg" role="status" aria-live="polite"></p>
+      <p class="muted small">By signing up you agree to our <a href="privacy.html#launch-emails">privacy policy</a>. Unsubscribe any time by replying to the email.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -175,5 +188,16 @@
     </nav>
   </div>
 </footer>
+<script>
+(()=>{const f=document.getElementById("signupForm"),e=document.getElementById("signupEmail"),m=document.getElementById("signupMsg");
+const URL="https://docs.google.com/forms/d/e/1FAIpQLSfbhgT_oycMbqGNNiAtozQa3dLw8ZXaKGiOEGGnJGN54a6gig/formResponse";
+f.addEventListener("submit",async ev=>{ev.preventDefault();const v=e.value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Please enter a valid email address.";m.className="signup-msg err";e.focus();return;}
+ const b=f.querySelector("button");b.disabled=true;m.className="signup-msg";m.textContent="Signing you up\u2026";
+ try{await fetch(URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.1784689450":v})});
+  f.reset();m.textContent="You're on the list! We'll email you when Cash Coast launches.";m.className="signup-msg ok";}
+ catch(_){m.textContent="Something went wrong. Please try again, or email support@tallstickstudios.com.";m.className="signup-msg err";}
+ b.disabled=false;});})();
+</script>
 </body>
 </html>
