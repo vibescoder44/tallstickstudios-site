@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tall Stick Studios</title>
-<meta name="description" content="Tall Stick Studios is an independent studio in California making iPhone games and apps: Getaway Blocks: Tide Bay, a block puzzle game, and Muni to Major, a golf score app.">
+<meta name="description" content="Tall Stick Studios is an independent studio in California making iPhone games and apps: Block Bandit! - Takeover, a block puzzle game, and Muni to Major, a golf score app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,600;0,800;1,900&display=swap" rel="stylesheet">
@@ -51,8 +51,9 @@
   <section class="band games" id="games">
     <div class="wrap">
       <h2>Our games and apps</h2>
-      <article class="game" id="getaway-blocks">
-        <svg class="icon" role="img" aria-label="Getaway Blocks app icon: a gold coin rising like a sunset over a skyline of puzzle blocks" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+      <span id="getaway-blocks" aria-hidden="true"></span>
+      <article class="game" id="block-bandit">
+        <svg class="icon" role="img" aria-label="Block Bandit! app icon: a gold coin rising like a sunset over a skyline of puzzle blocks" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="cc_sky" x1="0" y1="0" x2="0" y2="1">
  <stop offset="0" stop-color="#1B0842"/><stop offset="0.45" stop-color="#5A1884"/><stop offset="0.74" stop-color="#D62F7E"/><stop offset="0.80" stop-color="#FF7A4A"/>
@@ -93,7 +94,7 @@
 </g>
 </svg>
         <div>
-          <h3>Getaway Blocks: Tide Bay</h3>
+          <h3>Block Bandit! - Takeover</h3>
           <p>Drop blocks, clear lines and grab the coins and cash scattered across the board. Bank your winnings to buy up Tide Bay one business at a time, from a beachside taco truck all the way to a private island.</p>
           <ul class="facts">
             <li>Block puzzle</li>
@@ -103,7 +104,7 @@
           </ul>
           <div class="row">
             <span class="pill" aria-disabled="true">Coming soon to the App Store</span>
-            <a class="pill ghost" href="support.html#getaway-blocks">Help &amp; support</a>
+            <a class="pill ghost" href="support.html#block-bandit">Help &amp; support</a>
             <a class="pill ghost" href="privacy.html">Privacy</a>
           </div>
         </div>
@@ -167,7 +168,7 @@
   <section class="band signup" id="launch">
     <div class="wrap signup-box">
       <h2>Get notified at launch</h2>
-      <p class="muted">Getaway Blocks is coming soon to the iPhone App Store. Leave your email and we'll send one note when it's out. No spam, and we never share your address.</p>
+      <p class="muted">Block Bandit! is coming soon to the iPhone App Store. Leave your email and we'll send one note when it's out. No spam, and we never share your address.</p>
       <form id="signupForm" novalidate>
         <label for="signupEmail" class="sr">Email address</label>
         <input id="signupEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
@@ -196,7 +197,7 @@ f.addEventListener("submit",async ev=>{ev.preventDefault();const v=e.value.trim(
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Please enter a valid email address.";m.className="signup-msg err";e.focus();return;}
  const b=f.querySelector("button");b.disabled=true;m.className="signup-msg";m.textContent="Signing you up\u2026";
  try{await fetch(URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.1784689450":v})});
-  f.reset();m.textContent="You're on the list! We'll email you when Getaway Blocks launches.";m.className="signup-msg ok";}
+  f.reset();m.textContent="You're on the list! We'll email you when Block Bandit! launches.";m.className="signup-msg ok";}
  catch(_){m.textContent="Something went wrong. Please try again, or email support@tallstickstudios.com.";m.className="signup-msg err";}
  b.disabled=false;});})();
 </script>

@@ -1,2 +1,2 @@
 # tallstickstudios-site
-Website for Tall Stick Studios and Getaway Blocks
+Website for Tall Stick Studios and Block Bandit!
