@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 325">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".46" stop-color="#f8feff"/><stop offset=".48" stop-color="#b1faff"/><stop offset="1" stop-color="#30ccff"/>
+    </linearGradient>
+    <linearGradient id="fire" x2="0" y2="1">
+      <stop stop-color="#fffba6"/><stop offset=".37" stop-color="#ffe43d"/><stop offset=".41" stop-color="#ffca18"/><stop offset=".78" stop-color="#ff9314"/><stop offset="1" stop-color="#ff6122"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#84ffff"/><stop offset=".47" stop-color="#5c58f2"/><stop offset=".75" stop-color="#f125a2"/><stop offset="1" stop-color="#ff5497"/></linearGradient>
+    <!-- Custom square-cut display lettering, with shared counters for the two Bs. -->
+    <path id="b" d="M0 0H65L78 12V39L69 49L80 58V87L66 100H0ZM29 21V39H46L50 35V25L46 21ZM29 60V79H47L51 75V64L47 60Z"/>
+    <g id="block" transform="translate(61 0) scale(1.12 1)">
+      <use xlink:href="#b"/>
+      <path d="M86 0H116V75H150V100H86Z"/>
+      <path d="M171 0H221L237 15V85L221 100H171L155 85V15ZM189 24L185 28V72L189 76H203L207 72V28L203 24Z"/>
+      <path d="M259 0H308L323 15V40H294V28L290 24H277L273 28V72L277 76H290L294 72V60H323V85L308 100H259L243 85V15Z"/>
+      <path d="M330 0H360V37L382 0H416L382 48L416 100H381L360 63V100H330Z"/>
+    </g>
+    <g id="bandit" transform="translate(0 106) scale(1.055 1.09)">
+      <use xlink:href="#b"/>
+      <path d="M86 100L106 0H154L175 100H144L141 83H119L116 100ZM122 62H138L130 19Z"/>
+      <path d="M180 100V0H207L235 48V0H262V100H235L207 53V100Z"/>
+      <path d="M269 0H331L351 18V82L331 100H269ZM299 24V76H315L321 70V30L315 24Z"/>
+      <path d="M358 0H388V100H358Z M394 0H474V25H449V100H419V25H394Z"/>
+      <path d="M482 0H518L513 67H487ZM485 75H515V100H485Z"/>
+    </g>
+    <g id="both"><use xlink:href="#block"/><use xlink:href="#bandit"/></g>
+    <path id="glint" d="M0 -29L4 -5L24 0L4 4L0 29L-4 4L-24 0L-4 -5Z"/>
+  </defs>
+  <g transform="translate(68 56) rotate(-4 270 108) skewX(-9)" stroke-linejoin="round" fill-rule="evenodd">
+    <g fill="#0d0730" stroke-linejoin="round">
+      <use xlink:href="#both" y="14" stroke="url(#rim)" stroke-width="30"/>
+      <use xlink:href="#both" y="14" stroke="#100832" stroke-width="24"/>
+      <use xlink:href="#both" stroke="url(#rim)" stroke-width="25"/>
+      <use xlink:href="#both" stroke="#100832" stroke-width="20"/>
+      <use xlink:href="#block" y="10" fill="#3634bd" stroke="#100832" stroke-width="6"/>
+      <use xlink:href="#block" y="6" fill="#0889e0" stroke="#100832" stroke-width="5"/>
+      <use xlink:href="#block" fill="url(#ice)" stroke="#100832" stroke-width="5"/>
+      <use xlink:href="#block" fill="url(#ice)" stroke="#fff" stroke-width="1.3"/>
+      <use xlink:href="#bandit" y="8" stroke="#100832" stroke-width="17"/>
+      <use xlink:href="#bandit" y="11" fill="#c81062" stroke="#100832" stroke-width="5"/>
+      <use xlink:href="#bandit" y="6" fill="#fa344a" stroke="#100832" stroke-width="5"/>
+      <use xlink:href="#bandit" fill="url(#fire)" stroke="#100832" stroke-width="5"/>
+      <use xlink:href="#bandit" fill="url(#fire)" stroke="#fff692" stroke-width="1.4"/>
+    </g>
+    <g fill="#fff">
+      <use xlink:href="#glint" transform="translate(79 1) scale(1.1)"/>
+      <use xlink:href="#glint" transform="translate(474 51) scale(.6)"/>
+      <use xlink:href="#glint" transform="translate(27 164) scale(.7)"/>
+      <use xlink:href="#glint" transform="translate(531 106) scale(.9)"/>
+    </g>
+  </g>
+</svg>
