@@ -31,7 +31,13 @@ if(one('#projection')){
  function project(){
   const score=+one('#score').value,key=one('#destination').value;
   const [name,tee,rating,slope]=courses[key];
-  const projected=Math.round(rating+(score-71.1)*slope/124);
+  const start=one('#starting')?.selectedOptions[0];
+  const fromRating=Number(start?.dataset.rating ?? 72.4),fromSlope=Number(start?.dataset.slope ?? 127);
+  const projected=Math.round(rating+(score-fromRating)*slope/fromSlope);
+  if(start){
+   one('#start-ratings').textContent='Rating '+fromRating.toFixed(1)+' · Slope '+fromSlope;
+   one('#end-ratings').textContent=(key==='augusta'?'Estimated rating ':'Rating ')+rating.toFixed(1)+' · Slope '+slope;
+  }
   one('#made').value=score;
   one('#projected').textContent=projected;
   one('#over').textContent=projected===72?'E':(projected>72?'+':'')+(projected-72);
@@ -39,7 +45,9 @@ if(one('#projection')){
   one('#teeinfo').textContent=tee+' tees · Par 72'+(key==='augusta'?' · Estimated rating':'');
   one('#cimage').src='../'+key+'.webp';
  }
- one('#score').oninput=one('#destination').onchange=project;project();
+ one('#score').oninput=one('#destination').onchange=project;
+ if(one('#starting'))one('#starting').onchange=project;
+ project();
 }
 if(one('#board')){
  const shapes=[[2,3,1],[4,2,3],[1,2,4]],gaps=[3,2,4],start=[2,1,1];
