@@ -87,15 +87,57 @@ if(one('#board')){
  load();
 }
 
-if(one("#signupForm")){
-(()=>{const f=document.getElementById("signupForm"),e=document.getElementById("signupEmail"),m=document.getElementById("signupMsg");
-const URL="https://docs.google.com/forms/d/e/1FAIpQLSfbhgT_oycMbqGNNiAtozQa3dLw8ZXaKGiOEGGnJGN54a6gig/formResponse";
-f.addEventListener("submit",async ev=>{ev.preventDefault();const v=e.value.trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Please enter a valid email address.";m.className="signup-msg err";e.focus();return;}
- const b=f.querySelector("button");b.disabled=true;m.className="signup-msg";m.textContent="Signing you up\u2026";
- try{await fetch(URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.1784689450":v})});
-  f.reset();m.textContent="Signup sent. Watch for our Block Bandit! launch email.";m.className="signup-msg ok";}
- catch(_){m.textContent="Something went wrong. Please try again, or email support@tallstickstudios.com.";m.className="signup-msg err";}
- b.disabled=false;});})();
+const signup = one('#signupForm');
+if (signup) {
+  const email = one('#signupEmail');
+  const message = one('#signupMsg');
+  const button = one('button[type="submit"]', signup);
+  const choices = all('.app-list input[name="app"]');
+  const fromApp = new URLSearchParams(location.search).get('app');
+  const preset = choices.find(input => input.id === 'pick-' + fromApp);
+  if (preset) preset.defaultChecked = true;
 
+  function feedback(text, error = false) {
+    message.className = error ? 'signup-msg err' : 'signup-msg';
+    message.textContent = text;
+  }
+  for (const input of [...choices, email]) {
+    input.addEventListener('input', () => feedback(''));
+  }
+
+  signup.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    // The standalone game form only offers Block Bandit.
+    const apps = choices.length ? new FormData(signup).getAll('app') : ['Block Bandit!'];
+    if (!apps.length) {
+      feedback('Choose at least one app for launch alerts.', true);
+      choices[0].focus();
+      return;
+    }
+    const address = email.value.trim();
+    if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      feedback('Please enter a valid email address.', true);
+      email.focus();
+      return;
+    }
+    const controls = [button, email, ...choices];
+    controls.forEach(control => control.disabled = true);
+    feedback('Sending your request…');
+    try {
+      // Keep the original Google Form field. Older plain addresses are Block Bandit only.
+      const record = address + ' (' + apps.join(', ') + ')';
+      await fetch('https://docs.google.com/forms/d/e/1FAIpQLSfbhgT_oycMbqGNNiAtozQa3dLw8ZXaKGiOEGGnJGN54a6gig/formResponse', {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new URLSearchParams({'entry.1784689450': record})
+      });
+      signup.reset();
+      feedback('Launch request sent for ' + new Intl.ListFormat('en').format(apps) + (apps.at(-1).endsWith('!') ? '' : '.'));
+    } catch {
+      feedback('We couldn’t send your request. Please try again or email support@tallstickstudios.com.', true);
+    } finally {
+      controls.forEach(control => control.disabled = false);
+    }
+  });
 }

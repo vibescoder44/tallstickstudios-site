@@ -70,3 +70,25 @@
   .card p{font-size:16px}
 }
 @media(max-width:800px){#liplens b{font-size:11vw}}
+
+/* Homepage launch list */
+.launch .split > div {min-width:0}
+.launch h2 {text-wrap:balance}
+.launch h2 + p {max-width:42ch;text-wrap:pretty}
+.picks {margin:0 0 20px;padding:0;border:0;min-width:0}
+.picks legend {padding:0;margin-bottom:12px;font-weight:650;font-size:17px}
+.app-list {display:flex;flex-wrap:wrap;gap:8px}
+.app-list label {display:flex;align-items:center;gap:8px;border:1px solid #fffaef77;border-radius:30px;padding:10px 15px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600}
+.app-list input {margin:0;width:17px;height:17px;accent-color:#ffba63;cursor:pointer}
+.app-list label:hover,.app-list label:has(:checked) {background:#ffba6315;border-color:#ffba63}
+.app-list label:has(:focus-visible) {outline:3px solid #ffba63;outline-offset:2px}
+.app-list input:focus-visible {outline:0}
+.launch .small {max-width:none}
+@media(max-width:1100px) and (min-width:801px){
+ .launch .split {grid-template-columns: .8fr 1.2fr;gap:30px}
+ .app-list label {font-size:14px;padding:9px 10px;gap:6px}
+}
+@media(max-width:540px){
+ .app-list {display:grid;grid-template-columns:1fr}
+ .app-list label {padding:11px 18px;gap:12px}
+}
