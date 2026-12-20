@@ -1,0 +1,96 @@
+.liplens { --honey: #ffcf83; --night: #082f30; }
+.product-hero {
+  isolation: isolate;
+  position: relative;
+  background: var(--night);
+  color: var(--bg);
+  min-height: max(550px, 46vw);
+}
+.product-hero::before { content: none; }
+.coast-art, .product-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.coast-art { object-fit: cover; object-position: 69% 50%; }
+.product-hero::after {
+  content: "";
+  background: linear-gradient(90deg, #042c2de0, #042c2dcf 32%, transparent 64%);
+}
+.product-intro { max-width: min(48%, 550px); }
+.product-intro .eyebrow { display: flex; gap: 15px; align-items: center; }
+.product-intro .eyebrow, h1 span { color: var(--honey); }
+h1 {
+  font-size: clamp(80px, 9.5vw, 150px);
+  line-height: .97;
+  letter-spacing: -.052em;
+  font-weight: 780;
+  margin: 22px 0 17px;
+}
+.tagline {
+  font: 560 clamp(25px, 2.65vw, 44px)/1.13 var(--display);
+  letter-spacing: -.04em;
+}
+.product-intro .lede { max-width: 23em; margin-top: 18px; }
+.product-hero .button, .launch .button { background: var(--honey); color: var(--night); }
+#example .eyebrow { color: #a23c17; }
+#example h2 { max-width: 9em; }
+.scene-switch {
+  border: 0;
+  background: #f3ead3;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(22px, 3vw, 48px) 12px;
+  border-radius: 20px;
+  text-align: center;
+}
+.scene-switch label {
+  display: inline-block;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 15px;
+  border-radius: 50px;
+  padding: 11px 19px;
+  background: var(--bg);
+}
+.scene-switch label:hover { box-shadow: 0 0 0 1px var(--ink); }
+.scene-switch input:focus-visible + label { outline: 3px solid #328fee; outline-offset: 3px; }
+.scene-switch input:checked + label { color: var(--bg); background: var(--ink); }
+.example-scene svg { margin: 12px auto; width: min(74%, 300px); }
+.example-scene p { font: 550 clamp(25px, 2.7vw, 43px)/1.2 var(--display); letter-spacing: -.035em; }
+.example-scene strong { color: #aa3916; }
+#ballpark:checked ~ .scenes .mat, #yoga:checked ~ .scenes .bat { display: none; }
+@media (max-width: 1000px) {
+  .product-intro { max-width: 50%; }
+  .product-hero::after { background: linear-gradient(90deg, #042c2de8, #042c2dc9 36%, transparent 70%); }
+}
+@media (max-width: 800px) {
+  .product-hero { min-height: 480px; padding: 45px 0; }
+  .product-intro { max-width: 53%; }
+  .product-intro .eyebrow { font-size: 10px; gap: 10px; }
+  h1 { font-size: 10.6vw; }
+  #example h2 { max-width: none; }
+}
+@media (max-width: 680px) {
+  .product-hero { display: block; padding: 0 0 44px; min-height: 0; }
+  .product-hero::after { display: none; }
+  .coast-art {
+    position: relative;
+    height: auto;
+    aspect-ratio: 1.33;
+    object-position: right center;
+    mask-image: linear-gradient(black 65%, transparent);
+  }
+  .product-intro { max-width: none; margin-top: -32px; }
+  .product-intro .eyebrow { font-size: 11px; }
+  h1 { font-size: min(19vw, 92px); margin: 15px 0 12px; }
+  .tagline { font-size: clamp(24px, 6.9vw, 34px); }
+  .product-intro .lede { margin-top: 14px; max-width: 30em; }
+  .section { padding-block: 49px; }
+}
+@media (max-width: 370px) {
+  .scene-switch label { font-size: 14px; padding: 11px 13px; }
+  .product-intro .eyebrow { letter-spacing: .1em; }
+}

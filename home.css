@@ -46,3 +46,27 @@
  .scene-hero h1{font-size:14vw}
  .scene-hero .lede{font-size:16px}
 }
+
+/* Leave space for each of the three app wordmarks. */
+#liplens figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#032b2dcc,transparent 78%)}
+#liplens b{width:auto;color:#fffaef;font-family:var(--display);font-weight:760;letter-spacing:-.05em;top:19%}
+#liplens b span{color:#ffcf83}
+#liplens b img{width:25%;margin:0 0 9% 3%}
+@media(min-width:801px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
+  .card b{font-size:min(2.95vw,43px)}
+  #liplens b{font-size:min(3.26vw,48px)}
+  .games .card h3{font-size:clamp(19px,2.1vw,32px)}
+  .card .arr{width:23px;height:23px}
+  .card .between{align-items:flex-start}
+  .card .between .arr{margin-top:3px}
+}
+@media(min-width:801px) and (max-width:1050px){
+  .card figure{border-radius:14px}
+  .games .card h3{font-size:2.13vw}
+  .card .between{gap:4px}
+  .card .between .arr{width:18px;height:18px;margin-top:0}
+  .card .between{margin-top:16px}
+  .card p{font-size:16px}
+}
+@media(max-width:800px){#liplens b{font-size:11vw}}

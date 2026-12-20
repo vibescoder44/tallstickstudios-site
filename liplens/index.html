@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LipLens – AI lip reading for iPhone | Tall Stick Studios</title>
+  <meta name="description" content="See what’s being said. LipLens is an iPhone app in development at Tall Stick Studios that uses AI to suggest what someone said in a video without sound.">
+  <meta name="theme-color" content="#fffaef">
+  <link rel="canonical" href="https://tallstickstudios.com/liplens/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tallstickstudios.com/liplens/">
+  <meta property="og:title" content="LipLens | See what’s being said.">
+  <meta property="og:description" content="An AI lip-reading app for iPhone, in development at Tall Stick Studios.">
+  <meta property="og:image" content="https://tallstickstudios.com/liplens/og.jpg">
+  <meta property="og:image:alt" content="A woman speaking on the California coast at sunset.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261217">
+  <link rel="stylesheet" href="../style.css?v=20261217">
+  <link rel="stylesheet" href="liplens.css">
+  <script defer src="../site.js"></script>
+</head>
+<body class="liplens">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="Tall Stick Studios home"><img src="../logo.svg" alt="Tall Stick Studios"></a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><i></i><i></i></button>
+    <nav class="nav" id="navigation" aria-label="Main">
+      <a href="../index.html#games">Our apps</a>
+      <a href="#example">Lip reading</a>
+      <a href="../support.html#liplens">Support</a>
+      <a href="#contact" class="button">Get in touch <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14M19 6 5 20"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="product-hero">
+    <img class="coast-art" src="pacific.webp" width="1774" height="887" fetchpriority="high" alt="A woman in a red jacket speaking on the California coast at sunset.">
+    <div class="wrap">
+      <div class="product-intro">
+        <p class="eyebrow"><img src="focus.svg" width="45" height="36" alt=""> In development for iPhone</p>
+        <h1>Lip<span>Lens</span></h1>
+        <p class="tagline">See what’s being said.</p>
+        <p class="lede">We’re building an AI lip reader for videos with missing or muffled sound. LipLens will follow the speaker’s lip movements and suggest what they said.</p>
+        <div class="actions">
+          <a class="button" href="#example">Try an example <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap split" id="example" aria-labelledby="example-title">
+    <div>
+      <p class="eyebrow">Reading lips</p>
+      <h2 id="example-title">Was that “bat” or “mat”?</h2>
+      <p class="lede">Try saying both words silently in a mirror. Your lips close at the start of each one. Without sound, they can look almost identical.</p>
+      <p>Now switch the scene. Which word fits the sentence? That’s why context matters, even when AI has a clear view of someone’s face.</p>
+    </div>
+    <fieldset class="scene-switch">
+      <legend class="sr">Choose the setting for the example sentence</legend>
+      <input type="radio" class="sr" id="ballpark" name="setting" checked aria-describedby="bat-line">
+      <label for="ballpark">Ballpark</label>
+      <input type="radio" class="sr" id="yoga" name="setting" aria-describedby="mat-line">
+      <label for="yoga">Yoga studio</label>
+      <div class="scenes">
+        <div class="example-scene bat">
+          <svg viewBox="0 0 300 180" aria-hidden="true">
+            <path d="M60 157a90 90 0 1 1 180 0" fill="#f6bb61"/>
+            <path d="M22 157h256" stroke="#153f36" stroke-width="3.5" stroke-linecap="round"/>
+            <g stroke="#153f36" stroke-width="4" stroke-linejoin="round" transform="rotate(-34 150 92)">
+              <path d="M45 84c82 0 116-12 197-12q20 0 20 20t-20 20c-83 0-115-12-197-12v3a6 6 0 0 1-12 0V81a6 6 0 0 1 12 0Z" fill="#e88d45"/>
+              <path d="M132 83q73-6 110-5 12 0 13 10c-3-2-7-3-12-3l-111 2Z" fill="#ffdb94" stroke="none"/>
+              <path d="m56 85 5 14m6-14 5 14m6-14 5 14m6-15 5 16m6-16 5 16"/>
+            </g>
+            <circle cx="205" cy="126" r="30" stroke="#153f36" stroke-width="4" fill="#fff9eb"/>
+            <path d="M186 104q25 19 0 44m38-44q-25 19 0 44" stroke="#b63e1b" stroke-width="4" fill="none" stroke-dasharray="3 3"/>
+          </svg>
+          <p id="bat-line">“I brought my <strong>bat</strong>.”</p>
+        </div>
+        <div class="example-scene mat">
+          <svg viewBox="0 0 300 180" aria-hidden="true">
+            <path d="M60 157a90 90 0 1 1 180 0" fill="#f6bb61"/>
+            <g stroke="#153f36" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M22 157h256" stroke-width="3.5"/>
+              <path d="m60 157 80-60h129l-80 60Z" fill="#5fa996"/>
+              <path d="m196 143 47-35m-59 35 47-35" stroke="#f6e6bc"/>
+              <path d="m47 107 82-61c24-18 56 18 33 40l-83 64" fill="#88c6aa"/>
+              <path d="m71 90 26-20c24-18 56 18 33 40l-27 21c15-20-9-55-32-41Z" fill="#e77741"/>
+              <path d="M84 133a25 25 0 1 1-50 0 25 25 0 0 1 50 0Z" fill="#fff9eb"/>
+              <path d="M84 131c-5-18-33-21-37-3-4 19 21 20 20 7-1-6-7-6-9-3" fill="none"/>
+            </g>
+          </svg>
+          <p id="mat-line">“I brought my <strong>mat</strong>.”</p>
+        </div>
+      </div>
+    </fieldset>
+  </section>
+  <section class="launch section" id="contact">
+    <div class="wrap split">
+      <div><p class="eyebrow">Help shape LipLens</p><h2>When would you use it?</h2></div>
+      <div>
+        <p class="lede">Maybe it’s a family movie with no sound, or a friend’s words lost in a crowd. We’d love to hear what you have in mind.</p>
+        <p>Just describe the moment. Please keep your videos private.</p>
+        <div class="actions">
+          <a class="button" href="mailto:support@tallstickstudios.com?subject=LipLens%20feedback">Email the studio <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14M19 6 5 20"/></svg></a>
+          <a class="inline" href="../support.html#liplens">LipLens FAQ <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bottom"><div class="wrap"><a class="logo" href="../index.html" aria-label="Tall Stick Studios home"><img src="../logo.svg" alt="Tall Stick Studios"></a><nav aria-label="Footer"><a href="../block-bandit/index.html">Block Bandit!</a><a href="../muni-to-major/index.html">Muni to Major</a><a href="./" aria-current="page">LipLens</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="mailto:support@tallstickstudios.com">support@tallstickstudios.com</a></nav><small>© 2026 Tall Stick Studios LLC</small></div></footer>
+</body>
+</html>
