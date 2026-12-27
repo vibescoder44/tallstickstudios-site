@@ -41,3 +41,4 @@
  #club,.uniform{max-width:none}
 }
 .helmet,.finish img{mask-image:radial-gradient(circle,#000 60%,transparent 71%)}
+#privacy summary{cursor:pointer;font-weight:700;font-size:1.2rem}#privacy p{max-width:70ch;color:#cbd9ef;margin-top:1em}#privacy a{text-decoration:underline}
