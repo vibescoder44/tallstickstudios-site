@@ -13,10 +13,11 @@ for(const table of all('table')){
   for(const row of all('tbody tr',table)) Array.from(row.cells).forEach((c,i)=>c.dataset.l=heads[i]?.textContent||'');
 }
 
-// Preserve incoming bookmarks and the redirects for all three app domains.
+// Preserve incoming bookmarks and the redirects for the app domains.
 function followApp(){
   if(!document.body.classList.contains('studio'))return;
   const id=location.hash.slice(1);
+  if(id==='endzone-empire') location.replace('endzone-empire/');
   if(['block-bandit','getaway-blocks','muni-to-major'].includes(id))
     location.replace((id==='muni-to-major'?'muni-to-major':'block-bandit')+'/index.html');
 }
@@ -140,4 +141,16 @@ if (signup) {
       controls.forEach(control => control.disabled = false);
     }
   });
+}
+
+const gameScreen = one('#game-screen');
+if (gameScreen) {
+  const shots = all('.shots button');
+  for (const shot of shots) {
+    shot.addEventListener('click', () => {
+      for (const control of shots) control.setAttribute('aria-pressed', String(control === shot));
+      gameScreen.src = shot.dataset.src;
+      gameScreen.alt = shot.dataset.alt;
+    });
+  }
 }

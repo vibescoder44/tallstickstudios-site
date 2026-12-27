@@ -1,0 +1,14 @@
+#game-screen{height:auto;aspect-ratio:390 / 844}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);max-width:450px;gap:9px;margin-top:24px}
+.shots button{border:1px solid #ffffff80;padding:10px 6px;min-height:44px;border-radius:32px;font-size:15px;font-weight:700;background:#160a37b0}
+.shots button:hover{border-color:#ffcf39}
+.shots button[aria-pressed=true]{color:#18062e;background:#ffcf39;border-color:#ffcf39}
+@media(max-width:800px){
+ .bandit .scene .split{display:flex;flex-direction:column;gap:24px}
+ .bandit .scene .split>div:nth-child(2){display:contents}
+ .bandit .scene .eyebrow,.bandit .scene h2,.bandit .scene .shots{order:-1;margin:0}
+ .bandit .scene .shots{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,400px);gap:6px}
+ .shots button{padding:8px}
+ .bandit .scene .phone{width:min(64%,250px)}
+ .bandit .scene p,.bandit .scene .actions{margin:0}
+}
