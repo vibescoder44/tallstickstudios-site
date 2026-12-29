@@ -56,7 +56,7 @@ if(one('#board')){
  const board=one('#board'),pieces=one('#pieces'),msg=one('#game-msg'),next=one('#next');
  function load(){
   won=false;next.hidden=true;pieces.hidden=false;board.classList.remove('won');
-  msg.textContent='Which piece fits?';board.replaceChildren();pieces.replaceChildren();
+  msg.textContent='Which block fits?';board.replaceChildren();pieces.replaceChildren();
   one('#pnum').textContent='0'+(round+1)+' / 03';
   one('#wallet').textContent=round+(round===1?' coin':' coins');
   board.setAttribute('aria-label','Gold row with a gap of '+gaps[round]+' squares.');
@@ -70,11 +70,11 @@ if(one('#board')){
   }
   shapes[round].forEach(n=>{
    let b=document.createElement('button');
-   b.setAttribute('aria-label',n+' block'+(n===1?'':'s'));
+   b.setAttribute('aria-label','Block covering '+n+' square'+(n===1?'':'s'));
    b.innerHTML='<i></i>'.repeat(n);
    b.onclick=()=>{
     if(won)return;
-    if(n!==gaps[round]){msg.textContent=n>gaps[round]?'Too wide. Try a shorter piece.':'That leaves a gap. Pick a longer piece.';return}
+    if(n!==gaps[round]){msg.textContent=n>gaps[round]?'Too wide. Try a shorter block.':'That leaves a gap. Pick a longer block.';return}
     won=true;
     board.classList.add('won');board.setAttribute('aria-label','Row cleared.');
     msg.textContent=round===2?'All three rows cleared!':'Row cleared! You earned a coin.';
